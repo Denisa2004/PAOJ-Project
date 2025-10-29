@@ -1,76 +1,75 @@
-# 📚 Aplicație de Gestiune Bibliotecă
+# 📚 Library Management Application
 
-## 📖 Descriere
+## 📖 Description
 
-Această aplicație permite gestionarea unei biblioteci, permițând adăugarea și evidența cărților, cititorilor, bibliotecarilor și a împrumuturilor, oferind în același timp funcții de căutare, raportare și organizare, folosind moștenire unde e cazul, colecții de date organizate și o clasă service pentru logica principală.
-
----
-
-## 📦 Lista de obiecte utilizate
-
-Aplicația folosește următoarele 8 tipuri de obiecte:
-
-- **Autor** — reprezintă un scriitor al cărților.
-- **Carte** — reprezintă o carte disponibilă în bibliotecă.
-- **Cititor** — reprezintă o persoană care poate împrumuta cărți.
-- **Bibliotecar** — angajat responsabil de gestionarea cărților și a cititorilor.
-- **Editura** — entitatea care publică o carte.
-- **Sectiune** — zona tematică sau de organizare a cărților în bibliotecă.
-- **Imprumut** — înregistrarea unui împrumut de carte de către un cititor.
-- **Persoana** — clasa de bază pentru Cititor și Bibliotecar (prin moștenire).
+This application manages a library, allowing for the addition and tracking of books, readers, librarians, and loans. It also provides search, reporting, and organizational functions, using inheritance where appropriate, organized data collections, and a service class for the main logic.
 
 ---
 
-## 🛠️ Lista de acțiuni disponibile
+## 📦 List of Objects Used
 
-1. Adaugă o carte în bibliotecă  
-2. Înscrie un cititor nou  
-3. Înregistrează un bibliotecar  
-4. Împrumută o carte  
-5. Returnează o carte  
-6. Afișează toate cărțile disponibile în stoc  
-7. Afișează cărțile unui anumit autor  
-8. Afișează toate împrumuturile unui cititor  
-9. Găsește cartea cu cele mai multe exemplare disponibile  
-10. Caută o carte după titlu (căutare parțială)  
-11. Afișează top 3 cei mai activi cititori (cu cele mai multe împrumuturi)  
-12. Afișează toate cărțile dintr-o anumită secțiune, ordonate alfabetic  
+The application uses the following 8 object types:
+
+- **Author** — represents a writer of the books.
+- **Book** — represents a book available in the library.
+- **Reader** — represents a person who can borrow books.
+- **Librarian** — an employee responsible for managing books and readers.
+- **Publisher** — the entity that publishes a book.
+- **Section** — the thematic or organizational area for books in the library.
+- **Loan** — the record of a book loan made by a reader.
+- **Person** — the base class for Reader and Librarian (via inheritance).
 
 ---
 
-## 📂 Colectii de date folosite
+## 🛠️ List of Available Actions
 
-Datele sunt gestionate în colecții:
-
-- `carti` ( TreeSet cu titlurile sortate alfabetic )
-- `lista_autori`   
-- `lista_cititori`  
-- `lista_bibliotecari`  
-- `lista_edituri`  
-- `lista_sectiuni`  
-- `imprumuturi` ( HashMap cu cititor-lista de imprumuturi )  
-
----
-
-## 🏛️ Moștenire
-
-Structura claselor folosește moștenire pentru a gestiona eficient informațiile comune:
-
-- Clasa **Persoana** este clasa de bază, conținând date comune precum nume, prenume, CNP.  
-- **Cititor** și **Bibliotecar** moștenesc clasa Persoana și adaugă atribute și metode specifice:  
-  - Cititor are, în plus, un ID de cititor și o listă de împrumuturi.  
-  - Bibliotecar are un cod de angajat și funcții administrative.  
+1.  Add a book to the library
+2.  Register a new reader
+3.  Register a librarian
+4.  Loan a book
+5.  Return a book
+6.  Display all books available in stock
+7.  Display books by a specific author
+8.  Display all loans for a specific reader
+9.  Find the book with the most available copies
+10. Search for a book by title (partial search)
+11. Display the top 3 most active readers (by number of loans)
+12. Display all books from a specific section, ordered alphabetically
 
 ---
 
-## 🛎️ Clasa Service
+## 📂 Data Collections Used
 
-Clasa `ServiceBiblioteca` gestionează logica principală a aplicației:
+Data is managed in collections:
 
-- Conține metode pentru fiecare acțiune disponibilă în aplicație.  
-- Interacționează cu colecțiile de date pentru a adăuga, căuta, actualiza sau șterge înregistrări.  
-- Realizează căutări, sortări, topuri și afișări personalizate pe baza criteriilor date.  
-- Asigură separarea logicii de business de interfața utilizatorului.  
+- `books` (TreeSet with titles sorted alphabetically)
+- `author_list`
+- `reader_list`
+- `librarian_list`
+- `publisher_list`
+- `section_list`
+- `loans` (HashMap with Reader as key, list of loans as value)
 
 ---
 
+## 🏛️ Inheritance
+
+The class structure uses inheritance to efficiently manage common information:
+
+- The **Person** class is the base class, containing common data such as name, surname, CNP.
+- **Reader** and **Librarian** inherit from the Person class and add specific attributes and methods:
+    - Reader additionally has a reader ID and a list of loans.
+    - Librarian has an employee code and administrative functions.
+
+---
+
+## 🛎️ Service Class
+
+The `LibraryService` class manages the main application logic:
+
+- Contains methods for each available action in the application.
+- Interacts with the data collections to add, search, update, or delete records.
+- Performs searches, sorting, rankings, and custom displays based on given criteria.
+- Ensures the separation of business logic from the user interface.
+
+---
